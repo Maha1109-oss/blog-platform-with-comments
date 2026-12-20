@@ -1,0 +1,354 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public author profile without personally identifiable contact information.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Public display name of the author.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "handle": {
+          "type": "string",
+          "description": "Unique-style public author handle.",
+          "minLength": 2,
+          "maxLength": 32,
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "bio": {
+          "type": "string",
+          "description": "Short editorial author biography.",
+          "maxLength": 280
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Author portrait URL or empty string.",
+          "maxLength": 512
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of profile creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile update."
+        }
+      },
+      "required": ["uid", "displayName", "handle", "bio", "photoURL", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Private user PII strictly readable and writable only by the account owner.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified account email address.",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last private record update."
+        }
+      },
+      "required": ["email", "updatedAt"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "An editorial blog post supporting drafts and published essays.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Document ID matching the path wildcard.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Headline of the essay.",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Short deck or lead sentence below the headline.",
+          "maxLength": 240
+        },
+        "slug": {
+          "type": "string",
+          "description": "URL-safe slug generated from title.",
+          "minLength": 2,
+          "maxLength": 160,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "content": {
+          "type": "string",
+          "description": "Long-form article body in markdown format.",
+          "minLength": 10,
+          "maxLength": 50000
+        },
+        "excerpt": {
+          "type": "string",
+          "description": "Summary text displayed on index cards.",
+          "maxLength": 320
+        },
+        "category": {
+          "type": "string",
+          "description": "Primary editorial department.",
+          "enum": [
+            "Architecture",
+            "Typography",
+            "Essays",
+            "Design",
+            "Engineering",
+            "Craft",
+            "Field Notes"
+          ]
+        },
+        "tags": {
+          "type": "array",
+          "description": "Bounded list of up to 5 topical tags."
+        },
+        "coverImage": {
+          "type": "string",
+          "description": "Cover photograph URL (local asset path or https URL).",
+          "maxLength": 512
+        },
+        "readTimeMinutes": {
+          "type": "integer",
+          "description": "Estimated reading duration in minutes (1-120)."
+        },
+        "status": {
+          "type": "string",
+          "description": "Publication visibility state.",
+          "enum": ["draft", "published"]
+        },
+        "authorId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the post author.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Denormalized display name of the author.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "authorHandle": {
+          "type": "string",
+          "description": "Denormalized public handle of the author.",
+          "minLength": 2,
+          "maxLength": 32,
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "authorPhotoURL": {
+          "type": "string",
+          "description": "Denormalized author portrait URL.",
+          "maxLength": 512
+        },
+        "likesCount": {
+          "type": "integer",
+          "description": "Total number of reader likes on this post."
+        },
+        "commentCount": {
+          "type": "integer",
+          "description": "Total number of comments on this post."
+        },
+        "lastCommentId": {
+          "type": "string",
+          "description": "Document ID of the most recently added or removed comment for atomic counter verification.",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when post was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when post was last updated."
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "subtitle",
+        "slug",
+        "content",
+        "excerpt",
+        "category",
+        "tags",
+        "coverImage",
+        "readTimeMinutes",
+        "status",
+        "authorId",
+        "authorName",
+        "authorHandle",
+        "authorPhotoURL",
+        "likesCount",
+        "commentCount",
+        "lastCommentId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "A reader comment or single-level reply attached to a published post.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Document ID matching the path wildcard.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "postId": {
+          "type": "string",
+          "description": "Parent post document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "parentId": {
+          "type": "string",
+          "description": "Empty string for top-level comments or parent comment ID for replies.",
+          "maxLength": 128
+        },
+        "content": {
+          "type": "string",
+          "description": "Plain-text body of the reader comment.",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "authorId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the commenter.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Denormalized display name of the commenter.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "authorHandle": {
+          "type": "string",
+          "description": "Denormalized public handle of the commenter.",
+          "minLength": 2,
+          "maxLength": 32,
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "authorPhotoURL": {
+          "type": "string",
+          "description": "Denormalized portrait URL of the commenter.",
+          "maxLength": 512
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when comment was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when comment was last updated."
+        }
+      },
+      "required": [
+        "id",
+        "postId",
+        "parentId",
+        "content",
+        "authorId",
+        "authorName",
+        "authorHandle",
+        "authorPhotoURL",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PostLike": {
+      "title": "PostLike",
+      "description": "Per-user like marker enforcing one like per user per post.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "postId": {
+          "type": "string",
+          "description": "Parent post document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the like action."
+        }
+      },
+      "required": ["userId", "postId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Public author profile documents with PII isolated."
+    },
+    "/users/{userId}/private/info": {
+      "schema": {
+        "$ref": "#/entities/UserPrivateInfo"
+      },
+      "description": "Private email record strictly isolated to the owner."
+    },
+    "/posts/{postId}": {
+      "schema": {
+        "$ref": "#/entities/Post"
+      },
+      "description": "Blog posts with visibility-based read access and atomic counters."
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": {
+        "$ref": "#/entities/Comment"
+      },
+      "description": "Threaded comments attached to a published post."
+    },
+    "/posts/{postId}/likes/{userId}": {
+      "schema": {
+        "$ref": "#/entities/PostLike"
+      },
+      "description": "Individual like records keyed by user UID."
+    }
+  }
+}

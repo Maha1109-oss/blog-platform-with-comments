@@ -1,0 +1,6 @@
+{
+  "name": "Folio",
+  "description": "An independent editorial blogging platform with user authentication, full-stack REST APIs, and threaded reader comments.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
